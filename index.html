@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Study AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>✦</span>
+            <strong>Study AI</strong>
+        </div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="ai">
+                <span>✦</span>
+                AI Assistant
+            </button>
+
+            <button class="nav-item" data-page="modules">
+                <span>▦</span>
+                Modules
+            </button>
+
+            <button class="nav-item" data-page="notes">
+                <span>▤</span>
+                Notes
+            </button>
+
+            <button class="nav-item" data-page="flashcards">
+                <span>◇</span>
+                Flashcards
+            </button>
+
+            <button class="nav-item" data-page="quizzes">
+                <span>✓</span>
+                Quizzes
+            </button>
+
+            <button class="nav-item" data-page="assignments">
+                <span>□</span>
+                Assignments
+            </button>
+
+            <button class="nav-item" data-page="focus">
+                <span>◷</span>
+                Focus Mode
+            </button>
+
+            <button class="nav-item" data-page="progress">
+                <span>↗</span>
+                Progress
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-item" data-page="settings">
+                <span>⚙</span>
+                Settings
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                ☰
+            </button>
+
+            <div class="mobile-logo">
+                ✦ Study AI
+            </div>
+
+            <div class="search">
+
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    id="globalSearch"
+                    placeholder="Search modules, topics..."
+                >
+
+            </div>
+
+            <div class="profile">
+
+                <button class="notification">
+                    ♧
+                </button>
+
+                <div class="avatar" id="avatar">
+                    S
+                </div>
+
+                <div class="profile-text">
+
+                    <strong id="headerName">
+                        Student
+                    </strong>
+
+                    <small>
+                        Student
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             PAGE CONTAINER
+        ========================================== -->
+
+        <div class="page-container">
+
+
+            <!-- =====================================
+                 DASHBOARD
+            ====================================== -->
+
+            <section class="page active" id="dashboard">
+
+                <div class="welcome">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            YOUR LEARNING DASHBOARD
+                        </span>
+
+                        <h1>
+                            Good morning,
+                            <span id="welcomeName">
+                                Student
+                            </span> 👋
+                        </h1>
+
+                        <p>
+                            Ready to continue your learning journey?
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        onclick="showPage('modules')"
+                    >
+                        Continue Learning →
+                    </button>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ◷
+                        </div>
+
+                        <div>
+                            <span>Study Time</span>
+                            <strong id="studyTimeStat">
+                                0h 0m
+                            </strong>
+                            <small>
+                                This week
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ✓
+                        </div>
+
+                        <div>
+                            <span>Quiz Average</span>
+                            <strong id="quizAverage">
+                                0%
+                            </strong>
+                            <small>
+                                All quizzes
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ◇
+                        </div>
+
+                        <div>
+                            <span>Flashcards</span>
+                            <strong id="flashcardStat">
+                                0
+                            </strong>
+                            <small>
+                                Available
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            ↗
+                        </div>
+
+                        <div>
+                            <span>Learning Streak</span>
+                            <strong id="streakStat">
+                                1 Day
+                            </strong>
+                            <small>
+                                Keep going!
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD GRID -->
+
+                <div class="dashboard-grid">
+
+
+                    <!-- AI -->
+
+                    <article class="card ai-dashboard-card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <span class="card-label">
+                                    ✦ AI ASSISTANT
+                                </span>
+
+                                <h2>
+                                    What would you like to learn?
+                                </h2>
+                            </div>
+
+                            <span class="online">
+                                ● Online
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Ask Study AI about a subject, topic,
+                            revision strategy or concept.
+                        </p>
+
+                        <div class="ai-input">
+
+                            <input
+                                id="dashboardQuestion"
+                                type="text"
+                                placeholder="Ask Study AI..."
+                            >
+
+                            <button
+                                onclick="askAI('dashboardQuestion')"
+                            >
+                                →
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="ai-answer"
+                            id="dashboardAnswer"
+                        >
+                            Try asking about AI, SQL,
+                            cybersecurity or data science.
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROGRESS -->
+
+                    <article class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    ↗ PROGRESS
+                                </span>
+
+                                <h2>
+                                    Weekly Activity
+                                </h2>
+
+                            </div>
+
+                            <button
+                                class="text-button"
+                                onclick="showPage('progress')"
+                            >
+                                View →
+                            </button>
+
+                        </div>
+
+                        <div class="chart">
+
+                            <div class="chart-bar-wrap">
+                                <div class="chart-bar" style="height:45%"></div>
+                                <span>Mon</span>
+                            </div>
+
+                            <div class="chart-bar-wrap">
+                                <div class="chart-bar" style="height:65%"></div>
+                                <span>Tue</span>
+                            </div>
+
+                            <div class="chart-bar-wrap">
+                                <div class="chart-bar" style="height:35%"></div>
+                                <span>Wed</span>
+                            </div>
+
+                            <div class="chart-bar-wrap">
+                                <div class="chart-bar" style="height:80%"></div>
+                                <span>Thu</span>
+                            </div>
+
+                            <div class="chart-bar-wrap">
+                                <div class="chart-bar" style="height:60%"></div>
+                                <span>Fri</span>
+                            </div>
+
+                            <div class="chart-bar-wrap">
+                                <div class="chart-bar" style="height:90%"></div>
+                                <span>Sat</span>
+                            </div>
+
+                            <div class="chart-bar-wrap">
+                                <div class="chart-bar today" style="height:70%"></div>
+                                <span>Sun</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CONTINUE LEARNING -->
+
+                    <article class="card continue-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    CONTINUE LEARNING
+                                </span>
+
+                                <h2 id="continueModule">
+                                    Artificial Intelligence
+                                </h2>
+
+                            </div>
+
+                            <span class="module-icon">
+                                ✦
+                            </span>
+
+                        </div>
+
+                        <p id="continueTopic">
+                            Machine Learning
+                        </p>
+
+                        <div class="progress-line">
+                            <div
+                                id="continueProgress"
+                                style="width: 45%"
+                            ></div>
+                        </div>
+
+                        <div class="progress-meta">
+                            <span id="continuePercent">
+                                45% complete
+                            </span>
+
+                            <button
+                                class="text-button"
+                                onclick="showPage('modules')"
+                            >
+                                Continue →
+                            </button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- ASSIGNMENTS -->
+
+                    <article class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <span class="card-label">
+                                    □ ASSIGNMENTS
+                                </span>
+
+                                <h2>
+                                    Upcoming
+                                </h2>
+
+                            </div>
+
+                            <button
+                                class="text-button"
+                                onclick="showPage('assignments')"
+                            >
+                                View all →
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="mini-assignments"
+                            id="dashboardAssignments"
+                        ></div>
+
+                    </article>
+
+
+                    <!-- RECOMMENDATION -->
+
+                    <article class="card recommendation">
+
+                        <span class="card-label">
+                            ✦ STUDY AI RECOMMENDATION
+                        </span>
+
+                        <h2>
+                            Improve your learning
+                        </h2>
+
+                        <p id="recommendationText">
+                            Complete your first quiz and Study AI
+                            will recommend topics for revision.
+                        </p>
+
+                        <button
+                            class="secondary-button"
+                            onclick="showPage('quizzes')"
+                        >
+                            Take a Quiz
+                        </button>
+
+                    </article>
+
+
+                    <!-- QUICK TOOLS -->
+
+                    <article class="card quick-tools-card">
+
+                        <span class="card-label">
+                            QUICK TOOLS
+                        </span>
+
+                        <h2>
+                            Study Tools
+                        </h2>
+
+                        <div class="quick-tools">
+
+                            <button onclick="showPage('notes')">
+                                <span>▤</span>
+                                New Note
+                            </button>
+
+                            <button onclick="showPage('flashcards')">
+                                <span>◇</span>
+                                Flashcards
+                            </button>
+
+                            <button onclick="showPage('quizzes')">
+                                <span>✓</span>
+                                Start Quiz
+                            </button>
+
+                            <button onclick="showPage('ai')">
+                                <span>✦</span>
+                                Ask AI
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 AI ASSISTANT
+            ====================================== -->
+
+            <section class="page" id="ai">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        ✦ AI ASSISTANT
+                    </span>
+
+                    <h1>
+                        Your personal study assistant
+                    </h1>
+
+                    <p>
+                        Ask questions, get explanations and
+                        generate revision material.
+                    </p>
+
+                </div>
+
+                <div class="ai-page">
+
+                    <div class="ai-chat" id="aiChat">
+
+                        <div class="chat-message ai-message">
+
+                            <div class="chat-avatar">
+                                ✦
+                            </div>
+
+                            <div>
+                                <strong>Study AI</strong>
+
+                                <p>
+                                    Hello! I'm your Study AI assistant.
+                                    What would you like to learn today?
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ai-page-input">
+
+                        <input
+                            id="aiPageInput"
+                            type="text"
+                            placeholder="Ask Study AI a question..."
+                            onkeydown="handleAIEnter(event)"
+                        >
+
+                        <button onclick="sendAIMessage()">
+                            Send →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 MODULES
+            ====================================== -->
+
+            <section class="page" id="modules">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        YOUR MODULES
+                    </span>
+
+                    <h1>
+                        Explore your subjects
+                    </h1>
+
+                    <p>
+                        Choose a module and start learning.
+                    </p>
+
+                </div>
+
+                <div
+                    class="modules-grid"
+                    id="modulesGrid"
+                ></div>
+
+            </section>
+
+
+            <!-- =====================================
+                 MODULE DETAIL
+            ====================================== -->
+
+            <section class="page" id="moduleDetail">
+
+                <button
+                    class="back-button"
+                    onclick="showPage('modules')"
+                >
+                    ← Back to Modules
+                </button>
+
+                <div id="moduleDetailContent"></div>
+
+            </section>
+
+
+            <!-- =====================================
+                 NOTES
+            ====================================== -->
+
+            <section class="page" id="notes">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        ▤ NOTES
+                    </span>
+
+                    <h1>
+                        Your study notes
+                    </h1>
+
+                    <p>
+                        Create and organise notes for your modules.
+                    </p>
+
+                </div>
+
+                <div class="notes-layout">
+
+                    <div class="note-editor">
+
+                        <input
+                            type="text"
+                            id="noteTitle"
+                            placeholder="Note title..."
+                        >
+
+                        <select id="noteModule">
+
+                            <option>
+                                Artificial Intelligence
+                            </option>
+
+                            <option>
+                                Cybersecurity
+                            </option>
+
+                            <option>
+                                Data Science
+                            </option>
+
+                            <option>
+                                SQL & Databases
+                            </option>
+
+                            <option>
+                                Web Development
+                            </option>
+
+                            <option>
+                                UX/UI Design
+                            </option>
+
+                            <option>
+                                Python
+                            </option>
+
+                            <option>
+                                Cloud Computing
+                            </option>
+
+                        </select>
+
+                        <textarea
+                            id="noteContent"
+                            placeholder="Write your notes..."
+                        ></textarea>
+
+                        <button
+                            class="primary-button"
+                            onclick="saveNote()"
+                        >
+                            Save Note
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="notes-list"
+                        id="notesList"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 FLASHCARDS
+            ====================================== -->
+
+            <section class="page" id="flashcards">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        ◇ FLASHCARDS
+                    </span>
+
+                    <h1>
+                        Active recall
+                    </h1>
+
+                    <p>
+                        Test your memory with interactive flashcards.
+                    </p>
+
+                </div>
+
+                <div class="flashcard-area">
+
+                    <div
+                        class="flashcard"
+                        id="flashcard"
+                        onclick="flipCard()"
+                    >
+
+                        <div class="flashcard-inner">
+
+                            <div class="flashcard-front">
+
+                                <span>
+                                    QUESTION
+                                </span>
+
+                                <h2 id="flashQuestion">
+                                    What is Artificial Intelligence?
+                                </h2>
+
+                                <small>
+                                    Click to reveal answer
+                                </small>
+
+                            </div>
+
+                            <div class="flashcard-back">
+
+                                <span>
+                                    ANSWER
+                                </span>
+
+                                <h2 id="flashAnswer">
+                                    AI is the simulation of
+                                    human intelligence by machines.
+                                </h2>
+
+                                <small>
+                                    Click to return
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flashcard-controls">
+
+                        <button onclick="previousFlashcard()">
+                            ← Previous
+                        </button>
+
+                        <span id="flashcardCount">
+                            1 / 8
+                        </span>
+
+                        <button onclick="nextFlashcard()">
+                            Next →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 QUIZZES
+            ====================================== -->
+
+            <section class="page" id="quizzes">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        ✓ QUIZZES
+                    </span>
+
+                    <h1>
+                        Test your knowledge
+                    </h1>
+
+                    <p>
+                        Complete quizzes across your modules.
+                    </p>
+
+                </div>
+
+                <div
+                    class="quiz-list"
+                    id="quizList"
+                ></div>
+
+            </section>
+
+
+            <!-- =====================================
+                 QUIZ PLAYER
+            ====================================== -->
+
+            <section class="page" id="quizPlayer">
+
+                <button
+                    class="back-button"
+                    onclick="showPage('quizzes')"
+                >
+                    ← Back to Quizzes
+                </button>
+
+                <div
+                    class="quiz-player"
+                    id="quizPlayerContent"
+                ></div>
+
+            </section>
+
+
+<!-- =====================================
+     ASSIGNMENTS
+====================================== -->
+
+<section class="page" id="assignments">
+
+    <!-- Assignment List -->
+    <div id="assignmentListView">
+
+        <div class="page-heading">
+            <span class="eyebrow">
+                □ ASSIGNMENTS
+            </span>
+
+            <h1>
+                Coursework planner
+            </h1>
+
+            <p>
+                Keep track of your academic deadlines and coursework.
+            </p>
+        </div>
+
+        <!-- Assignment Statistics -->
+        <div class="assignment-stats">
+
+            <div class="assignment-stat">
+                <span class="stat-icon">📚</span>
+                <div>
+                    <strong id="totalAssignments">0</strong>
+                    <small>Total Assignments</small>
+                </div>
+            </div>
+
+            <div class="assignment-stat">
+                <span class="stat-icon">⏳</span>
+                <div>
+                    <strong id="pendingAssignments">0</strong>
+                    <small>In Progress</small>
+                </div>
+            </div>
+
+            <div class="assignment-stat">
+                <span class="stat-icon">✓</span>
+                <div>
+                    <strong id="completedAssignments">0</strong>
+                    <small>Completed</small>
+                </div>
+            </div>
+
+            <div class="assignment-stat">
+                <span class="stat-icon">⚠</span>
+                <div>
+                    <strong id="overdueAssignments">0</strong>
+                    <small>Overdue</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Assignment Cards -->
+        <div
+            class="assignment-grid"
+            id="assignmentGrid"
+        ></div>
+
+    </div>
+
+
+    <!-- =====================================
+         ASSIGNMENT DETAILS
+    ====================================== -->
+<div id="assignmentListView">
+
+    <div
+        class="assignment-grid"
+        id="assignmentGrid"
+    ></div>
+
+</div>
+
+<div
+    id="assignmentDetailsView"
+    style="display:none;"
+>
+
+    <div id="assignmentDetails"></div>
+
+</div>
+
+</section>
+
+            <!-- =====================================
+                 FOCUS MODE
+            ====================================== -->
+
+            <section class="page" id="focus">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        ◷ FOCUS MODE
+                    </span>
+
+                    <h1>
+                        Deep work starts here
+                    </h1>
+
+                    <p>
+                        Use focused study sessions to stay productive.
+                    </p>
+
+                </div>
+
+                <div class="focus-page">
+
+                    <span>
+                        POMODORO SESSION
+                    </span>
+
+                    <div
+                        class="large-timer"
+                        id="largeTimer"
+                    >
+                        25:00
+                    </div>
+
+                    <p id="timerStatus">
+                        Ready when you are.
+                    </p>
+
+                    <div class="timer-controls">
+
+                        <button
+                            class="primary-button"
+                            onclick="startTimer()"
+                        >
+                            Start
+                        </button>
+
+                        <button
+                            class="secondary-button"
+                            onclick="pauseTimer()"
+                        >
+                            Pause
+                        </button>
+
+                        <button
+                            class="secondary-button"
+                            onclick="resetTimer()"
+                        >
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 PROGRESS
+            ====================================== -->
+
+            <section class="page" id="progress">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        ↗ PROGRESS
+                    </span>
+
+                    <h1>
+                        Your learning progress
+                    </h1>
+
+                    <p>
+                        See how your study activity is developing.
+                    </p>
+
+                </div>
+
+                <div class="progress-overview">
+
+                    <div class="big-progress">
+
+                        <span>OVERALL PROGRESS</span>
+
+                        <strong id="overallProgress">
+                            0%
+                        </strong>
+
+                        <div class="big-progress-line">
+                            <div id="overallProgressBar"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-stat">
+
+                        <span>QUIZZES COMPLETED</span>
+
+                        <strong id="completedQuizCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-stat">
+
+                        <span>QUESTIONS ANSWERED</span>
+
+                        <strong id="questionsAnswered">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <h2 class="section-title">
+                    Module Progress
+                </h2>
+
+                <div
+                    class="module-progress-list"
+                    id="moduleProgressList"
+                ></div>
+
+            </section>
+
+
+            <!-- =====================================
+                 SETTINGS
+            ====================================== -->
+
+            <section class="page" id="settings">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        ⚙ SETTINGS
+                    </span>
+
+                    <h1>
+                        Personalise Study AI
+                    </h1>
+
+                    <p>
+                        Change your profile information.
+                    </p>
+
+                </div>
+
+                <div class="settings-card">
+
+                    <label>
+                        Your name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nameInput"
+                        placeholder="Enter your name"
+                    >
+
+                    <button
+                        class="primary-button"
+                        onclick="saveUserName()"
+                    >
+                        Save Name
+                    </button>
+
+                    <p id="settingsMessage"></p>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
